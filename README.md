@@ -12,7 +12,7 @@ Upload PDF and TXT documents, index their content into persistent local vector s
 - **Recursive Text Chunking**: Splits documents with `RecursiveCharacterTextSplitter` (default `1000` characters, `200` overlap) while preserving filename, page number, and unique chunk IDs.
 - **Semantic Vector Embeddings**: Generates normalized embeddings locally using `sentence-transformers/all-MiniLM-L6-v2`.
 - **Persistent ChromaDB Vector Store**: Stores vectors on disk in `chroma_db/`, prevents duplicate indexing via SHA-256 content hashes, and supports per-document deletion or full collection clearing.
-- **Grounded RAG Pipeline**: Retrieves top-K chunks (default `4`), builds a grounded prompt, and queries `gemini-2.5-flash` via the official `google-genai` SDK.
+- **Grounded RAG Pipeline**: Retrieves top-K chunks (default `4`), builds a grounded prompt, and queries `gemini-3.5-flash-lite` via the official `google-genai` SDK.
 - **Strict Hallucination Guardrail**: Responds with `"I couldn't find this information in the uploaded documents."` whenever context does not support the answer.
 - **Expandable Source References**: Every answer displays source filename, page number, similarity score, and retrieved passage text.
 - **Interactive Dark-Themed UI**: Session chat history, clear-chat button (without clearing indexed documents), indexing progress bar, and retrieval controls.
@@ -25,7 +25,7 @@ Upload PDF and TXT documents, index their content into persistent local vector s
 | --- | --- |
 | Language | Python 3.11+ |
 | Web Interface | Streamlit |
-| LLM SDK & Model | `google-genai` (`gemini-2.5-flash`) |
+| LLM SDK & Model | `google-genai` (`gemini-3.5-flash-lite`) |
 | Vector Database | ChromaDB (persistent local storage) |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
 | PDF Extraction | `pypdf` |
