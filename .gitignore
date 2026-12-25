@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+*.env.local
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Uploaded private documents & local vector database
+data/uploads/*
+!data/uploads/.gitkeep
+chroma_db/*
+!chroma_db/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
